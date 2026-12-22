@@ -1,7 +1,6 @@
-FROM python:3.12-slim-bookworm
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+FROM python:3.12-alpine
 WORKDIR /app
-RUN groupadd -r glassbook && useradd -r -g glassbook glassbook && mkdir /data && chown glassbook:glassbook /data
+RUN apk upgrade --no-cache && addgroup -S glassbook && adduser -S -G glassbook glassbook && mkdir /data && chown glassbook:glassbook /data
 COPY requirements.lock .
 RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements.lock
 COPY app.py .
