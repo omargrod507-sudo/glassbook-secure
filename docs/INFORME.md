@@ -10,3 +10,10 @@ Validación externa, SAST, aprobaciones, despliegue y monitoreo pendientes. SQLi
 ChatGPT generó borradores de código y documentación. Estudiante: revisión, ejecución, configuración externa, evidencias y defensa (registrar aportes reales al finalizar). Proyecto individual: solicitar al profesor alternativa a aprobación por compañero.
 ## Evidencias
 Completar enlaces reales de cada check después de verificarlos. No se declara un despliegue exitoso sin evidencia.
+
+## Modalidad individual
+
+El docente autorizo la continuacion del proyecto de manera individual.
+La implementacion, documentacion y pruebas son realizadas por Omar Gustavo Rodriguez Garcia.
+La aprobacion independiente de Pull Requests y despliegues queda pendiente de aclaracion con el docente.
+
