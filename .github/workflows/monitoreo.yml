@@ -1,0 +1,31 @@
+name: Monitoreo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar HTTPS y salud
+        env:
+          URL: ${{ vars.PUBLIC_URL }}
+        run: |
+          [[ "$URL" == https://* ]]
+          curl --fail --retry 3 --max-time 90 "$URL/health" | python -c 'import json,sys; assert json.load(sys.stdin)["status"]=="ok"'
+          curl --fail --max-time 90 -D headers.txt -o /dev/null "$URL/login"
+          grep -qi '^strict-transport-security:' headers.txt
+          grep -qi '^content-security-policy:' headers.txt
+      - name: Alerta por correo
+        if: failure()
+        env:
+          SMTP_URL: ${{ secrets.SMTP_URL }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          printf 'Subject: GlassBook alerta de monitoreo\r\n\r\nRevisar workflow Monitoreo.\r\n' > mail.txt
+          curl --fail --ssl-reqd --url "$SMTP_URL" --user "$SMTP_USER:$SMTP_PASSWORD" --mail-from "$MAIL_FROM" --mail-rcpt "$MAIL_TO" --upload-file mail.txt

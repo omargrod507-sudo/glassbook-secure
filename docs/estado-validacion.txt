@@ -1,0 +1,1 @@
+Compilación Python: correcta. Pytest: no ejecutado por falta de Flask; instalación no disponible en el entorno.
