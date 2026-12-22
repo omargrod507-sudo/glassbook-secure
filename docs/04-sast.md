@@ -6,3 +6,29 @@ Conectar SonarQube Cloud, ejecutar pipeline y revisar cada hotspot. No hay Quali
 | Pendiente 2 | | | |
 | Pendiente 3 | | | |
 Registrar solo hallazgos reales; si hay menos de tres, consultar al profesor. Adjuntar enlace y capturas.
+
+## Remediacion de hallazgos SAST - 22/12/2026
+
+- CI/CD: instalacion exclusiva de paquetes binarios mediante --only-binary=:all:.
+- CI/CD: bloqueo de dependencias transitivas con versiones exactas y hashes SHA-256.
+- Dockerfile: instalacion exclusiva de paquetes binarios.
+- Dockerfile: uso de requirements.lock y verificacion de hashes.
+- Monitoreo: separacion de la descarga HTTPS y la validacion del contenido JSON.
+- Auditoria posterior: No known vulnerabilities found.
+- Validacion definitiva de hallazgos en SonarQube: pendiente.
+- Compatibilidad de dependencias con Linux: pendiente.
+- Hallazgo CSRF: pendiente de revision de la regla especifica.
+
+
+## Cobertura de pruebas automatizadas
+
+Fecha: 22/12/2026
+Herramientas: pytest y pytest-cov.
+Pruebas ejecutadas: 6.
+Pruebas superadas: 6.
+Pruebas fallidas: 0.
+Cobertura de sentencias: 99%.
+Sentencias totales: 122.
+Sentencias sin cubrir: 1.
+Informe generado: coverage.xml.
+
