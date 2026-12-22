@@ -32,3 +32,20 @@ Sentencias totales: 122.
 Sentencias sin cubrir: 1.
 Informe generado: coverage.xml.
 
+
+## Resultado del analisis SAST posterior a la remediacion
+
+Fecha: 22/12/2026.
+Herramienta: SonarQube Cloud.
+Quality Gate: Passed.
+Hallazgos abiertos: 0.
+Cobertura: 99.2%.
+Duplicacion: 0.0%.
+Lineas de codigo analizadas: 238.
+Advertencias de analisis: 1, pendiente de revision.
+
+El pipeline CI/CD numero 13 finalizo exitosamente.
+Trivy supero el control de vulnerabilidades HIGH y CRITICAL
+utilizando una imagen base Alpine Linux.
+Se genero el SBOM en formato CycloneDX.
+
