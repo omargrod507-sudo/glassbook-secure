@@ -57,7 +57,8 @@ jobs:
           docker push "$IMAGE"
           docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE" > digest.txt
           cat digest.txt
-      - name: Desplegar imagen aprobada
+            - name: Desplegar imagen aprobada
+        if: ${{ vars.RENDER_SERVICE_ID != '' }}
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
