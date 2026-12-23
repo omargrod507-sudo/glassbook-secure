@@ -1,64 +1,154 @@
-# SAST — pendiente de ejecución real
-Conectar SonarQube Cloud, ejecutar pipeline y revisar cada hotspot. No hay Quality Gate ni hallazgos confirmados todavía.
-| Hallazgo real | Antes (permalink) | Después (permalink) | Justificación |
-|---|---|---|---|
-| Pendiente 1 | | | |
-| Pendiente 2 | | | |
-| Pendiente 3 | | | |
-Registrar solo hallazgos reales; si hay menos de tres, consultar al profesor. Adjuntar enlace y capturas.
+﻿# Analisis estatico de seguridad (SAST)
 
-## Remediacion de hallazgos SAST - 22/12/2026
-
-- CI/CD: instalacion exclusiva de paquetes binarios mediante --only-binary=:all:.
-- CI/CD: bloqueo de dependencias transitivas con versiones exactas y hashes SHA-256.
-- Dockerfile: instalacion exclusiva de paquetes binarios.
-- Dockerfile: uso de requirements.lock y verificacion de hashes.
-- Monitoreo: separacion de la descarga HTTPS y la validacion del contenido JSON.
-- Auditoria posterior: No known vulnerabilities found.
-- Validacion definitiva de hallazgos en SonarQube: pendiente.
-- Compatibilidad de dependencias con Linux: pendiente.
-- Hallazgo CSRF: pendiente de revision de la regla especifica.
-
-
-## Cobertura de pruebas automatizadas
-
+Proyecto: GlassBook Secure
+Responsable: Omar Gustavo Rodriguez Garcia
+Universidad Tecnologica de Panama
+Asignatura: Aplicaciones Seguras
 Fecha: 22/12/2026
-Herramientas: pytest y pytest-cov.
-Pruebas ejecutadas: 6.
-Pruebas superadas: 6.
-Pruebas fallidas: 0.
-Cobertura de sentencias: 99%.
-Sentencias totales: 122.
-Sentencias sin cubrir: 1.
-Informe generado: coverage.xml.
 
+## 1. Herramientas utilizadas
 
-## Resultado del analisis SAST posterior a la remediacion
+- SonarQube Cloud: analisis estatico y Quality Gate.
+- GitHub Actions: automatizacion de controles.
+- pytest y pytest-cov: pruebas y cobertura.
+- pip-audit: auditoria de dependencias.
+- Gitleaks: deteccion de secretos.
+- Trivy: analisis de imagenes de contenedores.
 
-Fecha: 22/12/2026.
-Herramienta: SonarQube Cloud.
-Quality Gate: Passed.
-Hallazgos abiertos: 0.
-Cobertura: 99.2%.
-Duplicacion: 0.0%.
-Lineas de codigo analizadas: 238.
-Advertencias de analisis: 1, pendiente de revision.
+## 2. Analisis inicial
 
-El pipeline CI/CD numero 13 finalizo exitosamente.
-Trivy supero el control de vulnerabilidades HIGH y CRITICAL
-utilizando una imagen base Alpine Linux.
-Se genero el SBOM en formato CycloneDX.
+El analisis inicial de SonarQube Cloud identifico seis
+hallazgos relacionados con la seguridad del proyecto.
 
+Se revisaron las advertencias y se aplicaron modificaciones
+al pipeline, las dependencias, el Dockerfile y el monitoreo.
 
-## Validacion final de cobertura
+## 3. Hallazgos y remediacion
 
-Se corrigieron las rutas absolutas del informe de cobertura
-mediante el archivo .coveragerc y la configuracion relative_files.
+| Hallazgo | Antes | Despues | Justificacion |
+|---|---|---|---|
+| Instalacion de paquetes sin restriccion binaria en CI | [Antes](https://github.com/omargrod507-sudo/glassbook-secure/blob/4070681c8e921be1fd47ecdb9fa9190514e3583e/.github/workflows/ci.yml#L18) | [Despues](https://github.com/omargrod507-sudo/glassbook-secure/blob/a641e8c89c13756bf080af686960e052ef10e826/.github/workflows/ci.yml#L18) | Reduce la ejecucion de scripts de compilacion durante la instalacion. |
+| Dependencias transitivas sin bloqueo en CI | [Antes](https://github.com/omargrod507-sudo/glassbook-secure/blob/4070681c8e921be1fd47ecdb9fa9190514e3583e/.github/workflows/ci.yml#L18) | [Despues](https://github.com/omargrod507-sudo/glassbook-secure/blob/a641e8c89c13756bf080af686960e052ef10e826/.github/workflows/ci.yml#L18-L20) | Versiones exactas y verificacion criptografica mediante hashes. |
+| Procesamiento directo de contenido descargado | [Antes](https://github.com/omargrod507-sudo/glassbook-secure/blob/4070681c8e921be1fd47ecdb9fa9190514e3583e/.github/workflows/monitoreo.yml#L17) | [Despues](https://github.com/omargrod507-sudo/glassbook-secure/blob/a641e8c89c13756bf080af686960e052ef10e826/.github/workflows/monitoreo.yml#L17-L18) | Se separa la descarga HTTPS de la validacion estructurada del JSON. |
+| Instalacion de paquetes sin restriccion binaria en Docker | [Antes](https://github.com/omargrod507-sudo/glassbook-secure/blob/4070681c8e921be1fd47ecdb9fa9190514e3583e/Dockerfile#L5) | [Despues](https://github.com/omargrod507-sudo/glassbook-secure/blob/eb2ff33a3ec2b409f6b254b6fe66d6e95973e3b7/Dockerfile#L6-L7) | Instalacion exclusiva de paquetes binarios. |
+| Dependencias sin bloqueo en Docker | [Antes](https://github.com/omargrod507-sudo/glassbook-secure/blob/4070681c8e921be1fd47ecdb9fa9190514e3583e/Dockerfile#L5) | [Despues](https://github.com/omargrod507-sudo/glassbook-secure/blob/eb2ff33a3ec2b409f6b254b6fe66d6e95973e3b7/Dockerfile#L6-L7) | Instalacion desde lockfile con hashes obligatorios. |
 
-Resultado posterior:
-- Quality Gate: Passed.
-- Cobertura: 99.2%.
-- Hallazgos abiertos: 0.
-- Advertencias de SonarQube: 0.
-- GitHub Actions: ejecucion 14 exitosa.
+## 4. Revision del hallazgo CSRF
 
+El analisis inicial tambien identifico una advertencia
+relacionada con la proteccion CSRF.
+
+La aplicacion implementa un mecanismo propio mediante
+tokens aleatorios asociados a la sesion y comparacion
+segura utilizando hmac.compare_digest.
+
+Las solicitudes POST sin un token valido son rechazadas
+con una respuesta HTTP 400.
+
+Evidencia:
+
+[Implementacion CSRF](https://github.com/omargrod507-sudo/glassbook-secure/blob/eb2ff33a3ec2b409f6b254b6fe66d6e95973e3b7/app.py#L50-L59)
+
+La prueba automatizada test_csrf fue superada.
+Los registros de Render tambien muestran eventos
+security_event=csrf_rejected.
+
+No se identifica una modificacion especifica del codigo
+CSRF entre los commits comparados. Por tanto, este
+hallazgo no se contabiliza como una correccion de codigo.
+
+## 5. Seguridad de dependencias
+
+La auditoria inicial con pip-audit identifico una
+vulnerabilidad en Flask 3.1.2.
+
+Identificador: PYSEC-2026-2151.
+
+Se actualizo Flask a la version 3.1.3 y se ejecuto
+nuevamente la auditoria.
+
+Resultado: No known vulnerabilities found.
+
+Se incorporaron requirements.lock y requirements-dev.lock
+para controlar las versiones y verificar los hashes
+de las dependencias.
+
+## 6. Seguridad del contenedor
+
+Se evaluaron diferentes imagenes base para corregir
+vulnerabilidades del sistema operativo del contenedor.
+
+La version final utiliza Python 3.12 Alpine Linux,
+actualizacion de paquetes y ejecucion con usuario no root.
+
+Trivy supero el control de vulnerabilidades HIGH y CRITICAL.
+
+Se genero un SBOM en formato CycloneDX.
+
+## 7. Resultados finales
+
+| Indicador | Resultado |
+|---|---|
+| Quality Gate | Passed |
+| Hallazgos abiertos reportados | 0 |
+| Cobertura | 99.2% |
+| Duplicacion | 0.0% |
+| Advertencias de analisis | 0 |
+| Pruebas automatizadas | 6 de 6 superadas |
+| Auditoria de dependencias | Sin vulnerabilidades conocidas |
+| Escaneo Trivy HIGH y CRITICAL | Superado |
+| SBOM | Generado |
+
+La ejecucion 14 de GitHub Actions confirmo la
+correccion de las rutas de cobertura.
+
+La ejecucion 27 del pipeline finalizo exitosamente,
+incluyendo controles, publicacion y despliegue.
+
+## 8. Integracion continua
+
+El Quality Gate se encuentra integrado al pipeline
+mediante sonar.qualitygate.wait=true.
+
+La publicacion depende de la finalizacion exitosa
+del trabajo de controles.
+
+## 9. Enlaces de evidencia
+
+Repositorio:
+https://github.com/omargrod507-sudo/glassbook-secure
+
+Historial de ejecuciones:
+https://github.com/omargrod507-sudo/glassbook-secure/actions
+
+SonarQube Cloud:
+https://sonarcloud.io/organizations/omargrod507-sudo/projects
+
+## 10. Limitaciones
+
+Un Quality Gate aprobado no garantiza la ausencia
+absoluta de vulnerabilidades.
+
+La proteccion CSRF personalizada requiere mantenimiento
+y pruebas ante futuras modificaciones.
+
+El procesamiento original del JSON no ejecutaba
+directamente codigo remoto. La remediacion separo
+la descarga de la validacion para mejorar la claridad
+y atender la advertencia del analizador.
+
+La revision independiente queda pendiente de aclaracion
+con el docente debido a la modalidad individual.
+
+## 11. Conclusion
+
+El proyecto incorpora analisis estatico, auditoria de
+dependencias, deteccion de secretos y escaneo de
+contenedores dentro del ciclo de desarrollo seguro.
+
+Se documentaron cinco hallazgos atendidos mediante
+modificaciones verificables en el historial de Git.
+
+Los resultados finales demuestran el cumplimiento
+de los controles automatizados ejecutados, dentro
+del alcance academico del proyecto.

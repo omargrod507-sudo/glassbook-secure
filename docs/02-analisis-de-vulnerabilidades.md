@@ -1,5 +1,5 @@
-# Análisis preventivo de riesgos
-OWASP Top 10:2025 (revisar versión oficial antes de entregar). No son vulnerabilidades confirmadas: escenarios previos a controles.
+﻿# Análisis preventivo de riesgos
+OWASP Top 10:2025. No son vulnerabilidades confirmadas: escenarios previos a controles.
 | Categoría | Aplicación / control |
 |---|---|
 | A01 Broken Access Control | IDOR; rol y propietario en servidor |
@@ -10,7 +10,7 @@ OWASP Top 10:2025 (revisar versión oficial antes de entregar). No son vulnerabi
 | A06 Insecure Design | STRIDE y pruebas negativas |
 | A07 Authentication Failures | Límite de intentos, sesiones revocables |
 | A08 Software or Data Integrity Failures | Pipeline, imagen por digest, aprobación |
-| A09 Security Logging and Alerting Failures | Eventos y monitoreo; alertas SMTP pendientes de configurar |
+| A09 Security Logging and Alerting Failures | Eventos y monitoreo; alertas SMTP configuradas y verificadas para fallos de disponibilidad |
 | A10 Mishandling of Exceptional Conditions | Validación y errores genéricos |
 
 ## Riesgos hipotéticos (CVSS 3.1)
@@ -32,5 +32,6 @@ Primero proteger credenciales e impedir inyección; luego autorización y abuso 
 - Remediacion: actualizacion a Flask 3.1.3.
 - Resultado posterior: No known vulnerabilities found.
 - Pruebas de regresion: 6 de 6 superadas.
-- Evidencias: docs/evidencias/06-vulnerabilidad-antes.png y docs/evidencias/07-vulnerabilidad-corregida.png.
+- Evidencias: docs/evidencias/Screenshot 2026-12-22 161629.png y docs/evidencias/Screenshot 2026-12-22 162038.png.
+
 
