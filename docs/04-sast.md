@@ -49,3 +49,16 @@ Trivy supero el control de vulnerabilidades HIGH y CRITICAL
 utilizando una imagen base Alpine Linux.
 Se genero el SBOM en formato CycloneDX.
 
+
+## Validacion final de cobertura
+
+Se corrigieron las rutas absolutas del informe de cobertura
+mediante el archivo .coveragerc y la configuracion relative_files.
+
+Resultado posterior:
+- Quality Gate: Passed.
+- Cobertura: 99.2%.
+- Hallazgos abiertos: 0.
+- Advertencias de SonarQube: 0.
+- GitHub Actions: ejecucion 14 exitosa.
+
