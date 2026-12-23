@@ -1,4 +1,4 @@
-name: Seguridad CI CD
+﻿name: Seguridad CI CD
 on:
   pull_request:
   push:
@@ -57,7 +57,7 @@ jobs:
           docker push "$IMAGE"
           docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE" > digest.txt
           cat digest.txt
-            - name: Desplegar imagen aprobada
+      - name: Desplegar imagen aprobada
         if: ${{ vars.RENDER_SERVICE_ID != '' }}
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
@@ -65,3 +65,4 @@ jobs:
         run: |
           python -c 'import json; print(json.dumps({"imageUrl":open("digest.txt").read().strip()}))' > deploy.json
           curl --fail-with-body -X POST "https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys" -H "Authorization: Bearer $RENDER_API_KEY" -H 'Content-Type: application/json' --data @deploy.json
+
